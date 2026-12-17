@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070814">
+  <title>LIFE ENGINE: ULTIMATE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%23070814'/%3E%3Cpath d='M32 10l6 16h16l-13 10 5 16-14-9-14 9 5-16L10 26h16z' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="screen-menu" class="screen menu-screen">
+    <div class="menu-bg" id="menu-art"></div>
+    <div class="menu-card glass">
+      <p class="eyebrow">Симулятор жизни нового поколения</p>
+      <h1 class="logo">LIFE ENGINE <span>ULTIMATE</span></h1>
+      <p class="tagline" id="meta-counts">Карьеры, династии, биржа, политика и криминальный путь — в одном браузере.</p>
+      <div class="menu-actions">
+        <button class="primary" id="btn-new" type="button">Новая жизнь</button>
+        <button id="btn-continue" type="button">Продолжить</button>
+        <button id="btn-import" type="button">Импорт JSON</button>
+        <button id="btn-hall" type="button">Зал славы</button>
+        <button id="btn-theme" type="button">Светлая тема</button>
+        <button id="btn-sound" type="button">Звук: вкл</button>
+      </div>
+      <p class="fine">Сохранение лежит в этом браузере. Экспорт JSON можно унести на другой компьютер. Двойной клик по этому файлу запускает игру без интернета.</p>
+      <input id="import-file" type="file" accept="application/json" hidden>
+    </div>
+  </div>
+
+  <div id="screen-create" class="screen hidden">
+    <div class="create-wrap">
+      <section class="glass create-card">
+        <p class="eyebrow">Новая жизнь</p>
+        <h2>Кем вы родились</h2>
+        <div class="create-grid">
+          <div class="preview-col">
+            <div id="preview-avatar" class="portrait"></div>
+            <button id="btn-reroll" type="button">Другое лицо</button>
+          </div>
+          <form id="create-form" class="form">
+            <label>Имя <input id="c-name" maxlength="24" required placeholder="Имя"></label>
+            <label>Фамилия <input id="c-surname" maxlength="24" required placeholder="Фамилия"></label>
+            <div class="seg" role="group" aria-label="Пол">
+              <button type="button" data-gender="m" class="active">Мужской</button>
+              <button type="button" data-gender="f">Женский</button>
+            </div>
+            <label>Страна
+              <select id="c-country"></select>
+            </label>
+            <div class="row">
+              <button type="button" id="btn-random-name">Случайное имя</button>
+              <button type="button" class="ghost" id="btn-back-menu">Назад</button>
+            </div>
+            <button class="primary" type="submit">Родиться</button>
+            <p class="fine">Генетика, семья и первая сцена откроются в момент рождения. Внешность можно перебросить до старта.</p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="screen-game" class="screen hidden">
+    <header class="topbar glass">
+      <div class="brand">LIFE <b>ENGINE</b></div>
+      <div class="top-stats" id="top-stats"></div>
+      <div class="top-actions">
+        <button type="button" id="btn-half">+6 месяцев</button>
+        <button type="button" class="primary" id="btn-year">+1 год</button>
+        <button type="button" id="btn-export">Экспорт</button>
+        <button type="button" id="btn-save">Сохранить</button>
+        <button type="button" id="btn-to-menu">Меню</button>
+      </div>
+    </header>
+    <p class="ticker" id="ticker"></p>
+    <div class="layout">
+      <aside class="hero glass" id="hero"></aside>
+      <section class="stage glass">
+        <nav class="tabs" id="tabs" aria-label="Разделы жизни">
+          <button type="button" data-tab="life" class="active">Жизнь</button>
+          <button type="button" data-tab="career">Карьера</button>
+          <button type="button" data-tab="activities">Занятия</button>
+          <button type="button" data-tab="relations">Отношения</button>
+          <button type="button" data-tab="assets">Имущество</button>
+          <button type="button" data-tab="market">Биржа</button>
+        </nav>
+        <div id="panel" class="panel"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script src="graphics.js"></script>
+  <script src="audio.js"></script>
+  <script src="data_careers.js"></script>
+  <script src="data_events.js"></script>
+  <script src="events_a.js"></script>
+  <script src="events_b.js"></script>
+  <script src="minigames.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>
